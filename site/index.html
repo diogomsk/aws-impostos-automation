@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="utf-8" />
+        <title>Upload de PDFs — Guias</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link href="css/style.css" rel="stylesheet" />
+    </head>
+    <body>
+        <div class="wrap">
+            <header>
+                <h1>Upload de PDFs — Guias</h1>
+                <p class="lead">
+                    Envie os 4 PDFs do mês para a pasta do cliente (prefixo).
+                    Apenas <strong>PDF</strong>, até <strong>10MB</strong> por
+                    arquivo.
+                </p>
+            </header>
+
+            <main class="card">
+                <div class="form-row">
+                    <div class="field">
+                        <label for="cliente">Cliente (prefixo no S3)</label>
+                        <input
+                            id="cliente"
+                            class="input"
+                            placeholder="Ex.: DTMF"
+                        />
+                        <div class="hint">
+                            O arquivo será salvo em
+                            <code>CLIENTE/arquivo.pdf</code>
+                        </div>
+                    </div>
+                    <button id="enviar" class="btn" type="button">
+                        Enviar arquivos
+                    </button>
+                </div>
+
+                <div
+                    id="drop"
+                    class="drop"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Área para soltar arquivos"
+                >
+                    <div class="drop-title">
+                        Arraste e solte aqui, ou clique para selecionar.
+                    </div>
+                    <input
+                        id="file"
+                        type="file"
+                        accept="application/pdf"
+                        multiple
+                        hidden
+                    />
+                    <div class="hint">
+                        Sugestão de nomes: “RECIBO_FOLHA.pdf”,
+                        “GuiaPagamento...pdf”, “Cliente - SN MM.AAAA.pdf”,
+                        “Cliente - Declaração SN MM.AAAA.pdf”.
+                    </div>
+                </div>
+
+                <div id="list" class="list" style="display: none"></div>
+            </main>
+
+            <footer>
+                Serverless • S3 • API Gateway • Lambda • Presigned POST • por
+                @diogomsk
+            </footer>
+        </div>
+
+        <script src="js/script.js"></script>
+    </body>
+</html>
